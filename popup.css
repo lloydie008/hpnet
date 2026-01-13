@@ -1,0 +1,542 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 320px;
+    min-height: 480px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #0f0f0f;
+    color: #efefef;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 480px;
+}
+
+/* Update Required Overlay - Full Page Blocking */
+.update-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f0f0f;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.update-overlay-content {
+    text-align: center;
+    padding: 40px 30px;
+    max-width: 320px;
+}
+
+.update-overlay-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.update-overlay-content h2 {
+    color: #e50914;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.update-overlay-content p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.update-instruction {
+    color: #efefef;
+    font-weight: 500;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.update-version-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 16px;
+    background: #1a1a1a;
+    border-radius: 8px;
+}
+
+.version-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.version-box.highlight {
+    background: rgba(229, 9, 20, 0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.version-label {
+    font-size: 10px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.version-number {
+    font-size: 16px;
+    font-weight: 600;
+    color: #efefef;
+    font-family: monospace;
+}
+
+.version-arrow {
+    font-size: 18px;
+    color: #e50914;
+}
+
+.update-btn {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+.update-btn:hover {
+    background: #b20710;
+}
+
+/* Header & Tab Styles */
+.header {
+    padding: 24px 20px 16px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon img {
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 8px rgba(229, 9, 20, 0.3));
+}
+
+.header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #efefef;
+    text-transform: uppercase;
+}
+
+/* Auth Section */
+.auth-section {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-section h2 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.input-group input {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: #efefef;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+}
+
+.input-group input:focus {
+    border-color: #e50914;
+}
+
+/* Main Section Layout */
+.main-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Status Card - Main toggle area */
+.status-card {
+    background: #1a1a1a;
+    padding: 18px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #efefef;
+}
+
+/* Actions Card */
+.actions-card {
+    display: flex;
+    width: 100%;
+}
+
+.actions-card .btn {
+    flex: 1;
+}
+
+/* Feedback Section */
+.feedback-section {
+    padding: 0 4px;
+    text-align: center;
+}
+
+.feedback-section h3 {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Settings Row */
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.divider {
+    color: #333;
+    font-size: 12px;
+}
+
+/* Main Content area */
+.main {
+    flex: 1;
+    padding: 0 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* History Modal */
+.history-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.history-content {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 280px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.history-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #efefef;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-close:hover {
+    color: #efefef;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+}
+
+.btn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn.full-width {
+    width: 100%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn.primary {
+    background: #e50914;
+    color: white;
+}
+
+.btn.primary:hover {
+    background: #b20710;
+}
+
+.btn.secondary {
+    background: #2a2a2a;
+    color: #aaa;
+}
+
+.btn.secondary:hover {
+    background: #333;
+    color: #efefef;
+}
+
+.btn.accent {
+    background: #2a2a2a;
+    color: #aaa;
+}
+
+.btn.danger {
+    background: #2a2a2a;
+    color: #ef4444;
+}
+
+.btn.small {
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: #666;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-text:hover {
+    color: #efefef;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2a2a2a;
+    transition: 0.2s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.2s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #e50914;
+}
+
+input:checked+.slider:before {
+    transform: translateX(16px);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    background: #0f0f0f;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-dot.active {
+    background-color: #e50914;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+.status-dot.inactive {
+    background-color: #333;
+}
+
+.status-text {
+    font-size: 11px;
+    font-weight: 500;
+    color: #666;
+}
+
+.footer {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    border-top: 1px solid #1a1a1a;
+}
+
+.footer p {
+    font-size: 11px;
+    color: #444;
+}
+
+.credits {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.5px;
+}
+
+.history-list {
+    margin-top: 12px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #111;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.history-index {
+    font-size: 10px;
+    color: #444;
+}
+
+.history-id {
+    flex: 1;
+    font-size: 12px;
+    color: #888;
+    font-family: monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.current-badge {
+    font-size: 9px;
+    background: #e50914;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+}

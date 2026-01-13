@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHCorner Netflix</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">
+                    <img src="icons/icon48.png" alt="Logo">
+                </span>
+                <h1>PHCORNER NETFLIX</h1>
+            </div>
+        </header>
+
+        <!-- Update Required Overlay (Full-page blocking) -->
+        <div id="updateOverlay" class="update-overlay" style="display: none;">
+            <div class="update-overlay-content">
+                <div class="update-overlay-icon">⚠️</div>
+                <h2>Update Required</h2>
+                <p>This version of the extension is outdated and can no longer be used.</p>
+                <p class="update-instruction">Please update the extension to the latest version to continue.</p>
+                <div class="update-version-info">
+                    <div class="version-box">
+                        <span class="version-label">Current:</span>
+                        <span id="currentVersion" class="version-number">-</span>
+                    </div>
+                    <div class="version-arrow">→</div>
+                    <div class="version-box highlight">
+                        <span class="version-label">Required:</span>
+                        <span id="latestVersion" class="version-number">-</span>
+                    </div>
+                </div>
+                <a href="chrome://extensions" class="update-btn" target="_blank">Open Extensions Page</a>
+            </div>
+        </div>
+
+        <main class="main">
+            <!-- Auth Section (Visible when not authenticated) -->
+            <div id="authSection" class="auth-section">
+                <h2>Activate Extension</h2>
+                <div class="input-group">
+                    <input type="text" id="subscriptionKey" placeholder="Enter Subscription Key">
+                    <button id="verifyKeyBtn" class="btn primary">Activate</button>
+                </div>
+            </div>
+
+            <!-- Main Section (Visible when authenticated) -->
+            <div id="mainSection" class="main-section" style="display: none;">
+                <!-- Main Status Card -->
+                <div class="status-card">
+                    <div class="toggle-row">
+                        <span class="toggle-label">Fix Household</span>
+                        <label class="switch">
+                            <input type="checkbox" id="extensionToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span class="status-text" id="statusText">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-card">
+                    <button id="randomizeBtn" class="btn primary full-width">🎲 Randomize Account</button>
+                </div>
+
+                <!-- Feedback Section -->
+                <div class="feedback-section">
+                    <h3>Is it working? Give feedback</h3>
+                    <div class="button-row">
+                        <button id="statusValid" class="btn accent small">Working ✅</button>
+                        <button id="statusExpired" class="btn danger small">Expired ❌</button>
+                        <button id="statusLocked" class="btn secondary small">Locked 🔒</button>
+                        <button id="statusPayment" class="btn secondary small">Payment 💰</button>
+                    </div>
+                </div>
+
+                <!-- Settings Row -->
+                <div class="settings-row">
+                    <button id="historyBtn" class="btn-text">History</button>
+                    <span class="divider">•</span>
+                    <button id="logoutBtn" class="btn-text">Logout</button>
+                </div>
+            </div>
+
+            <!-- History Modal/Overlay -->
+            <div id="historyModal" class="history-modal" style="display: none;">
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>Account History</h3>
+                        <button id="closeHistoryBtn" class="btn-close">✕</button>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <p class="loading-text">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p id="footerText">Ready</p>
+            <div class="credits">Credits: Lloydie008</div>
+        </footer>
+    </div>
+
+    <!-- Enhanced validation layer (load BEFORE popup.js to intercept) -->
+    <script src="validation.js"></script>
+    <script src="popup-enhanced.js"></script>
+    <!-- Original popup script (loads last) -->
+    <script src="popup.js"></script>
+</body>
+
+</html>
